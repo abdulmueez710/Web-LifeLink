@@ -1,0 +1,21 @@
+# Visual Studio local cache & workspace files (NEVER PUSH THESE)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# Environment & Secret files (API keys, database passwords)
+.env
+.env.local
+config.secret.js
+
+# OS generated junk files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Node modules (if you add npm packages later)
+node_modules/
