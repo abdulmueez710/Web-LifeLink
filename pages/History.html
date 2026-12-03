@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLink — History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/history.css" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                        <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-life">Life</span><span class="brand-link">Link</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="Home.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="History.html" class="nav-link active">History</a>
+                <a href="Home.html#subscribe" class="nav-link">Subscribe</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="role-toggle" id="roleToggleDesktop" data-role="donor" role="radiogroup" aria-label="Select role">
+                    <span class="role-slider" aria-hidden="true"></span>
+                    <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <span>Donor</span>
+                    </button>
+                    <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        <span>Recipient</span>
+                    </button>
+                </div>
+
+                <a href="Sign In.html" class="btn-ghost-nav">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary btn-sm">Sign up</a>
+            </div>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Role Toggle Bar -->
+        <div class="mobile-role-bar">
+            <div class="role-toggle" id="roleToggleMobile" data-role="donor" role="radiogroup" aria-label="Select role">
+                <span class="role-slider" aria-hidden="true"></span>
+                <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                    <span>Donor</span>
+                </button>
+                <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span>Recipient</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav class="mobile-nav-links" aria-label="Mobile navigation">
+                <a href="Home.html" class="mobile-nav-link">Home</a>
+                <a href="About.html" class="mobile-nav-link">About</a>
+                <a href="History.html" class="mobile-nav-link active">History</a>
+                <a href="Home.html#subscribe" class="mobile-nav-link">Subscribe</a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="Sign In.html" class="btn-outline">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary">Sign up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Intro Header -->
+    <section class="page-banner">
+        <div class="container">
+            <span class="overline">MY ACTIVITY</span>
+            <h1 class="page-title">Donation &amp; request history</h1>
+            <p class="page-subtitle">
+                Track every donation you have made and every blood request you have raised in one place.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main History Section -->
+    <main class="main-section">
+        <div class="container">
+            <!-- Summary Metrics -->
+            <section class="metrics-grid" aria-label="Activity summary">
+                <article class="metric-card">
+                    <span class="metric-value">3</span>
+                    <span class="metric-label">Donations completed</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-value">2</span>
+                    <span class="metric-label">Requests made</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-value">9</span>
+                    <span class="metric-label">Lives supported</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-value">1.35 L</span>
+                    <span class="metric-label">Blood donated</span>
+                </article>
+            </section>
+
+            <!-- Next Eligible Donation Card -->
+            <section class="eligibility-card" aria-label="Next eligible donation">
+                <div class="eligibility-info">
+                    <span class="overline overline--sm">NEXT ELIGIBLE DONATION</span>
+                    <h2 class="eligibility-date">12 Feb 2027</h2>
+                    <p class="eligibility-note">12 weeks after your last donation on 20 Nov 2026</p>
+                </div>
+
+                <div class="eligibility-progress">
+                    <div class="progress-track" role="progressbar" aria-valuenow="13" aria-valuemin="0" aria-valuemax="84">
+                        <div class="progress-fill" style="width: 15.5%;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Day 13 of 84</span>
+                        <span>71 days to go</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Records Card -->
+            <section class="records-card" aria-label="Activity records">
+                <div class="records-toolbar">
+                    <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter history records">
+                        <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="filter-tab" data-filter="Donation" role="tab" aria-selected="false">Donations</button>
+                        <button type="button" class="filter-tab" data-filter="Request" role="tab" aria-selected="false">Requests</button>
+                    </div>
+                    <span class="records-count" id="recordsCount">Showing 6 records</span>
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>TYPE</th>
+                                <th>BLOOD</th>
+                                <th>UNITS</th>
+                                <th>HOSPITAL</th>
+                                <th class="col-status">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View -->
+                <div class="mobile-cards" id="historyMobileCards"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                                <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-life brand-life--footer">Life</span><span class="brand-link">Link</span>
+                        </span>
+                    </a>
+                    <p class="footer-desc">
+                        Connecting blood donors and recipients across Pakistan, safely and in minutes. Every drop counts.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">PLATFORM</h3>
+                    <ul class="footer-list">
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="Donor.html">Become a donor</a></li>
+                        <li><a href="Recipient.html">Request blood</a></li>
+                        <li><a href="History.html">History</a></li>
+                        <li><a href="Home.html#subscribe">Subscribe</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">COMPANY</h3>
+                    <ul class="footer-list">
+                        <li><a href="About.html">About us</a></li>
+                        <li><a href="Home.html#compatibility">Partner hospitals</a></li>
+                        <li><a href="#privacy">Privacy policy</a></li>
+                        <li><a href="#terms">Terms of service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">EMERGENCY HELPLINE</h3>
+                    <ul class="footer-list footer-list--plain">
+                        <li><a href="tel:+923000000000">+92 300 000 0000</a></li>
+                        <li><a href="mailto:help@lifelink.org">help@lifelink.org</a></li>
+                        <li><span>Available 24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LifeLink. All rights reserved. LifeLink is not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/history.js"></script>
+</body>
+</html>
