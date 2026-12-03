@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLink — Give Blood. Save a Life.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/home.css" />
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z"
+                            fill="#FFFFFF" />
+                        <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-life">Life</span><span class="brand-link">Link</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="Home.html" class="nav-link active">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="#history" class="nav-link">History</a>
+                <a href="#subscribe" class="nav-link">Subscribe</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="role-toggle" id="roleToggleDesktop" data-role="donor" role="radiogroup"
+                    aria-label="Select role">
+                    <span class="role-slider" aria-hidden="true"></span>
+                    <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <span>Donor</span>
+                    </button>
+                    <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        <span>Recipient</span>
+                    </button>
+                </div>
+
+                <a href="Sign In.html" class="btn-ghost-nav">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary btn-sm">Sign up</a>
+            </div>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"
+                aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Role Toggle Bar -->
+        <div class="mobile-role-bar">
+            <div class="role-toggle" id="roleToggleMobile" data-role="donor" role="radiogroup" aria-label="Select role">
+                <span class="role-slider" aria-hidden="true"></span>
+                <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                    <span>Donor</span>
+                </button>
+                <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span>Recipient</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav class="mobile-nav-links" aria-label="Mobile navigation">
+                <a href="Home.html" class="mobile-nav-link active">Home</a>
+                <a href="About.html" class="mobile-nav-link">About</a>
+                <a href="#history" class="mobile-nav-link">History</a>
+                <a href="#subscribe" class="mobile-nav-link">Subscribe</a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="Sign In.html" class="btn-outline">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary">Sign up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <span class="hero-badge-dot" aria-hidden="true"></span>
+                        Every drop counts
+                    </span>
+
+                    <h1 class="hero-title">
+                        Give blood.<br />
+                        Save a life.
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        LifeLink connects verified blood donors with patients in need — across hospitals, in minutes.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <button type="button" class="btn-primary" id="becomeDonorBtn">Become a donor</button>
+                        <button type="button" class="btn-glass" id="requestBloodHeroBtn">Request blood</button>
+                    </div>
+
+                    <div class="hero-mini-stats">
+                        <div class="mini-stat">
+                            <strong>12,400+</strong>
+                            <span>Donors</span>
+                        </div>
+                        <div class="mini-stat">
+                            <strong>85</strong>
+                            <span>Hospitals</span>
+                        </div>
+                        <div class="mini-stat">
+                            <strong>24/7</strong>
+                            <span>Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Find a Donor Card -->
+                <div class="search-card">
+                    <div class="search-card-header">
+                        <span class="search-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h2 class="search-card-title">Find a donor near you</h2>
+                            <p class="search-card-subtitle">Search verified, available donors</p>
+                        </div>
+                    </div>
+
+                    <form id="donorSearchForm" class="search-form">
+                        <div class="form-field">
+                            <label class="field-label">Blood group needed</label>
+                            <div class="blood-chips-grid" id="bloodGroupChips" role="radiogroup"
+                                aria-label="Blood group needed">
+                                <button type="button" class="blood-chip" data-group="O-">O−</button>
+                                <button type="button" class="blood-chip selected" data-group="O+">O+</button>
+                                <button type="button" class="blood-chip" data-group="A-">A−</button>
+                                <button type="button" class="blood-chip" data-group="A+">A+</button>
+                                <button type="button" class="blood-chip" data-group="B-">B−</button>
+                                <button type="button" class="blood-chip" data-group="B+">B+</button>
+                                <button type="button" class="blood-chip" data-group="AB-">AB−</button>
+                                <button type="button" class="blood-chip" data-group="AB+">AB+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="cityInput" class="field-label">City</label>
+                            <input type="text" id="cityInput" class="text-input" value="Lahore, Punjab"
+                                placeholder="Enter city" />
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-full" id="searchDonorsBtn">Search donors</button>
+                        <p class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Strip -->
+        <section class="stats-section" aria-label="Platform statistics">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">12,400+</span>
+                    <span class="stat-label">Registered donors</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3,200+</span>
+                    <span class="stat-label">Lives supported</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">85</span>
+                    <span class="stat-label">Partner hospitals</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Emergency support</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-section" id="history">
+            <div class="container">
+                <div class="section-head">
+                    <span class="overline">HOW IT WORKS</span>
+                    <h2 class="section-title">Three simple steps to save a life</h2>
+                    <p class="section-subtitle">Sign up once, choose your role, and let LifeLink handle the matching.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-card-top">
+                            <span class="step-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </span>
+                            <span class="step-num">01</span>
+                        </div>
+                        <h3 class="step-title">Create your account</h3>
+                        <p class="step-desc">Sign up with your email and phone number, or continue with Google or Apple.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-card-top">
+                            <span class="step-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                            <span class="step-num">02</span>
+                        </div>
+                        <h3 class="step-title">Get verified</h3>
+                        <p class="step-desc">Donors add blood group, weight and a registered hospital or doctor to be
+                            approved.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-card-top">
+                            <span class="step-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                </svg>
+                            </span>
+                            <span class="step-num">03</span>
+                        </div>
+                        <h3 class="step-title">Donate or receive</h3>
+                        <p class="step-desc">Donors get matched with nearby requests. Recipients reach compatible donors
+                            fast.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two Ways To Help -->
+        <section class="roles-section" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <span class="overline">TWO WAYS TO HELP</span>
+                    <h2 class="section-title">Are you donating or in need?</h2>
+                    <p class="section-subtitle">Switch anytime using the Donor / Recipient toggle in the top bar.</p>
+                </div>
+
+                <div class="roles-grid">
+                    <article class="role-card role-card--donor">
+                        <span class="role-card-icon role-card-icon--red" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                            </svg>
+                        </span>
+                        <h3 class="role-card-title">I want to donate</h3>
+                        <ul class="role-checklist">
+                            <li>
+                                <span class="check-badge check-badge--red" aria-hidden="true">✓</span>
+                                <span>Add your blood group, weight and medical history</span>
+                            </li>
+                            <li>
+                                <span class="check-badge check-badge--red" aria-hidden="true">✓</span>
+                                <span>Verify with a registered hospital or doctor</span>
+                            </li>
+                            <li>
+                                <span class="check-badge check-badge--red" aria-hidden="true">✓</span>
+                                <span>Get matched with urgent nearby requests</span>
+                            </li>
+                        </ul>
+                        <button type="button" class="btn-primary btn-full" id="registerDonorBtn">Register as a
+                            donor</button>
+                    </article>
+
+                    <article class="role-card role-card--recipient">
+                        <span class="role-card-icon role-card-icon--dark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </span>
+                        <h3 class="role-card-title">I need blood</h3>
+                        <ul class="role-checklist">
+                            <li>
+                                <span class="check-badge check-badge--dark" aria-hidden="true">✓</span>
+                                <span>Signed in? Your details are filled in for you</span>
+                            </li>
+                            <li>
+                                <span class="check-badge check-badge--dark" aria-hidden="true">✓</span>
+                                <span>Share hospital, units and urgency</span>
+                            </li>
+                            <li>
+                                <span class="check-badge check-badge--dark" aria-hidden="true">✓</span>
+                                <span>Reach verified, compatible donors quickly</span>
+                            </li>
+                        </ul>
+                        <button type="button" class="btn-outline btn-full" id="requestBloodCardBtn">Request
+                            blood</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Compatibility -->
+        <section class="compat-section" id="compatibility">
+            <div class="container">
+                <div class="section-head">
+                    <span class="overline">BLOOD COMPATIBILITY</span>
+                    <h2 class="section-title">Who can give to whom — and receive from whom</h2>
+                    <p class="section-subtitle">Use this quick reference before you search or register. O− is the
+                        universal donor; AB+ is the universal recipient.</p>
+                </div>
+
+                <div class="compat-grid">
+                    <!-- Can donate to -->
+                    <article class="compat-card">
+                        <h3 class="compat-card-title">Can donate to</h3>
+                        <p class="compat-card-subtitle">Each donor group and the groups it can safely give to.</p>
+
+                        <div class="compat-list">
+                            <div class="compat-row">
+                                <span class="compat-source">O−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">O+</span><span
+                                        class="compat-tag">A−</span><span class="compat-tag">A+</span><span
+                                        class="compat-tag">B−</span><span class="compat-tag">B+</span><span
+                                        class="compat-tag">AB−</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">O+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O+</span><span class="compat-tag">A+</span><span
+                                        class="compat-tag">B+</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">A−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">A−</span><span class="compat-tag">A+</span><span
+                                        class="compat-tag">AB−</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">A+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">A+</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">B−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">B−</span><span class="compat-tag">B+</span><span
+                                        class="compat-tag">AB−</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">B+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">B+</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">AB−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">AB−</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">AB+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Can receive from -->
+                    <article class="compat-card">
+                        <h3 class="compat-card-title">Can receive from</h3>
+                        <p class="compat-card-subtitle">Each recipient group and the groups it can safely receive from.
+                        </p>
+
+                        <div class="compat-list">
+                            <div class="compat-row">
+                                <span class="compat-source">O−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">O+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">O+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">A−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">A−</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">A+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">O+</span><span
+                                        class="compat-tag">A−</span><span class="compat-tag">A+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">B−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">B−</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">B+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">O+</span><span
+                                        class="compat-tag">B−</span><span class="compat-tag">B+</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">AB−</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">A−</span><span
+                                        class="compat-tag">B−</span><span class="compat-tag">AB−</span>
+                                </div>
+                            </div>
+                            <div class="compat-row">
+                                <span class="compat-source">AB+</span>
+                                <span class="compat-arrow" aria-hidden="true">→</span>
+                                <div class="compat-targets">
+                                    <span class="compat-tag">O−</span><span class="compat-tag">O+</span><span
+                                        class="compat-tag">A−</span><span class="compat-tag">A+</span><span
+                                        class="compat-tag">B−</span><span class="compat-tag">B+</span><span
+                                        class="compat-tag">AB−</span><span class="compat-tag">AB+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscribe CTA Banner -->
+        <section class="subscribe-section" id="subscribe">
+            <div class="container">
+                <div class="subscribe-banner">
+                    <h2 class="subscribe-title">Be the reason someone gets home tonight</h2>
+                    <p class="subscribe-subtitle">Get urgent alerts for your blood group and news about donation drives
+                        near you.</p>
+
+                    <form class="subscribe-form" id="subscribeForm" novalidate>
+                        <input type="email" id="subscribeEmail" class="subscribe-input" placeholder="Enter your email"
+                            aria-label="Email address for alerts" required />
+                        <button type="submit" class="btn-light" id="subscribeBtn">Subscribe</button>
+                    </form>
+                    <p class="subscribe-feedback" id="subscribeFeedback" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z"
+                                    fill="#FFFFFF" />
+                                <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-life brand-life--footer">Life</span><span class="brand-link">Link</span>
+                        </span>
+                    </a>
+                    <p class="footer-desc">
+                        Connecting blood donors and recipients across Pakistan, safely and in minutes. Every drop
+                        counts.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">PLATFORM</h3>
+                    <ul class="footer-list">
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="Donor.html">Become a donor</a></li>
+                        <li><a href="Recipient.html">Request blood</a></li>
+                        <li><a href="#history">History</a></li>
+                        <li><a href="#subscribe">Subscribe</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">COMPANY</h3>
+                    <ul class="footer-list">
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#compatibility">Partner hospitals</a></li>
+                        <li><a href="#privacy">Privacy policy</a></li>
+                        <li><a href="#terms">Terms of service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">EMERGENCY HELPLINE</h3>
+                    <ul class="footer-list footer-list--plain">
+                        <li><a href="tel:+923000000000">+92 300 000 0000</a></li>
+                        <li><a href="mailto:help@lifelink.org">help@lifelink.org</a></li>
+                        <li><span>Available 24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LifeLink. All rights reserved. LifeLink is not a substitute for professional medical advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/home.js"></script>
+</body>
+
+</html>
