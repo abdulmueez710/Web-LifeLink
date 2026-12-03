@@ -7,8 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emailInput = document.getElementById("email");
     const countryCodeSelect = document.getElementById("countryCode");
     const phoneInput = document.getElementById("phone");
-    const googleSignUpBtn = document.getElementById("googleSignUpBtn");
-    const appleSignUpBtn = document.getElementById("appleSignUpBtn");
+    const authError = document.getElementById("authError");
     const termsLink = document.getElementById("termsLink");
 
     // Animate cylindrical slider before navigating to Sign In
@@ -42,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     inputs.forEach((input) => {
         input.addEventListener("input", () => {
             input.classList.remove("is-error");
+            authError.textContent = "";
         });
     });
 
@@ -52,29 +52,30 @@ document.addEventListener("DOMContentLoaded", () => {
         const email = emailInput.value.trim();
         const phone = phoneInput.value.trim();
 
-        if (firstName || lastName) {
-            localStorage.setItem("lifelink_user_name", `${firstName} ${lastName}`.trim());
+        let firstInvalid = null;
+        const markInvalid = (el) => {
+            el.classList.add("is-error");
+            if (!firstInvalid) firstInvalid = el;
+        };
+
+        if (!firstName) markInvalid(firstNameInput);
+        if (!email || !email.includes("@")) markInvalid(emailInput);
+        if (!phone) markInvalid(phoneInput);
+
+        if (firstInvalid) {
+            authError.textContent = "Please fill in all required fields correctly.";
+            firstInvalid.focus();
+            return;
         }
-        if (email) {
-            localStorage.setItem("lifelink_user_email", email);
-        }
-        if (phone) {
-            localStorage.setItem("lifelink_user_phone", `${countryCodeSelect.value} ${phone}`);
-        }
+
+        localStorage.setItem("lifelink_user_name", `${firstName} ${lastName}`.trim());
+        localStorage.setItem("lifelink_user_email", email);
+        localStorage.setItem("lifelink_user_phone", `${countryCodeSelect.value} ${phone}`);
 
         window.location.href = "Home.html";
     });
 
-    googleSignUpBtn.addEventListener("click", () => {
-        console.log("Google Sign Up clicked");
-    });
-
-    appleSignUpBtn.addEventListener("click", () => {
-        console.log("Apple Sign Up clicked");
-    });
-
     termsLink.addEventListener("click", (event) => {
         event.preventDefault();
-        console.log("Terms & Service clicked");
     });
 });

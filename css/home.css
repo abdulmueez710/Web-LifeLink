@@ -493,13 +493,16 @@ body {
     color: rgba(255, 255, 255, 0.78);
 }
 
-/* Search Card */
+/* Search Card (Glassmorphic) */
 .search-card {
-    background: var(--neutral-0);
-    color: var(--neutral-800);
-    border-radius: 20px;
+    background: rgba(114, 102, 100, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--neutral-0);
+    border-radius: 24px;
     padding: 26px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
     max-width: 440px;
     width: 100%;
     justify-self: end;
@@ -516,8 +519,9 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: var(--red-50);
-    color: var(--red-500);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--neutral-0);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -533,11 +537,12 @@ body {
     font-size: 16px;
     font-weight: 700;
     line-height: 22px;
+    color: var(--neutral-0);
 }
 
 .search-card-subtitle {
     font-size: 12px;
-    color: var(--neutral-500);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .search-form {
@@ -555,7 +560,7 @@ body {
 .field-label {
     font-size: 12px;
     font-weight: 600;
-    color: var(--neutral-600);
+    color: rgba(255, 255, 255, 0.88);
 }
 
 /* Blood Group Chips (Design System) */
@@ -568,9 +573,9 @@ body {
 .blood-chip {
     height: 38px;
     border-radius: 10px;
-    border: 1px solid var(--neutral-200);
-    background: var(--neutral-0);
-    color: var(--neutral-700);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--neutral-0);
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -579,16 +584,16 @@ body {
 }
 
 .blood-chip:hover:not(.selected) {
-    background: var(--red-50);
-    border-color: var(--red-300);
-    color: var(--red-600);
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.38);
+    color: var(--neutral-0);
 }
 
 .blood-chip.selected {
     background: var(--red-500);
     border-color: var(--red-500);
     color: var(--neutral-0);
-    box-shadow: 0 3px 10px rgba(224, 48, 63, 0.25);
+    box-shadow: 0 3px 10px rgba(224, 48, 63, 0.35);
 }
 
 .blood-chip:active {
@@ -599,26 +604,35 @@ body {
     width: 100%;
     height: 46px;
     padding: 0 14px;
-    border-radius: 10px;
-    border: 1px solid var(--neutral-300);
-    background: var(--neutral-0);
-    color: var(--neutral-800);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--neutral-0);
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.text-input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.text-input:hover {
+    background: rgba(255, 255, 255, 0.18);
 }
 
 .text-input:focus {
+    background: rgba(255, 255, 255, 0.2);
     border-color: var(--red-500);
-    box-shadow: 0 0 0 4px var(--red-200);
+    box-shadow: 0 0 0 4px rgba(255, 199, 202, 0.35);
 }
 
 .search-feedback {
     min-height: 18px;
     font-size: 12.5px;
     font-weight: 500;
-    color: var(--success-500);
+    color: var(--neutral-0);
     text-align: center;
 }
 

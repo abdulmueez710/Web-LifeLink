@@ -5,8 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
     const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const appleSignInBtn = document.getElementById("appleSignInBtn");
+    const authError = document.getElementById("authError");
     const footerSignUpLink = document.getElementById("footerSignUpLink");
 
     // Animate cylindrical slider before navigating to Sign Up
@@ -44,28 +43,35 @@ document.addEventListener("DOMContentLoaded", () => {
     [emailInput, passwordInput].forEach((input) => {
         input.addEventListener("input", () => {
             input.classList.remove("is-error");
+            authError.textContent = "";
         });
     });
 
     signInForm.addEventListener("submit", (event) => {
         event.preventDefault();
         const email = emailInput.value.trim();
-        if (email) {
-            localStorage.setItem("lifelink_user_email", email);
+        const password = passwordInput.value;
+
+        let firstInvalid = null;
+        if (!email || !email.includes("@")) {
+            emailInput.classList.add("is-error");
+            firstInvalid = emailInput;
         }
+        if (!password) {
+            passwordInput.classList.add("is-error");
+            if (!firstInvalid) firstInvalid = passwordInput;
+        }
+        if (firstInvalid) {
+            authError.textContent = "Please fill in all required fields correctly.";
+            firstInvalid.focus();
+            return;
+        }
+
+        localStorage.setItem("lifelink_user_email", email);
         window.location.href = "Home.html";
     });
 
     forgotPasswordBtn.addEventListener("click", (event) => {
         event.preventDefault();
-        console.log("Forgot password clicked");
-    });
-
-    googleSignInBtn.addEventListener("click", () => {
-        console.log("Google Sign In clicked");
-    });
-
-    appleSignInBtn.addEventListener("click", () => {
-        console.log("Apple Sign In clicked");
     });
 });

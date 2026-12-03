@@ -35,6 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const browseFilesBtn = document.getElementById("browseFilesBtn");
     const uploadTitle = document.getElementById("uploadTitle");
 
+    const patientAgeInput = document.getElementById("patientAge");
+    const unitsRequiredInput = document.getElementById("unitsRequired");
     const recipientForm = document.getElementById("recipientForm");
     const consentCheckbox = document.getElementById("consentCheckbox");
     const saveDraftBtn = document.getElementById("saveDraftBtn");
@@ -183,6 +185,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // Submit blood request
     recipientForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        const ageVal = Number(patientAgeInput.value);
+        if (patientAgeInput.value.trim() === "" || Number.isNaN(ageVal) || ageVal < 0 || ageVal > 120) {
+            formFeedback.classList.add("is-error");
+            formFeedback.textContent = "Patient age must be between 0 and 120.";
+            patientAgeInput.focus();
+            return;
+        }
+        const unitsVal = Number(unitsRequiredInput.value);
+        if (unitsRequiredInput.value.trim() === "" || Number.isNaN(unitsVal) || unitsVal < 1 || unitsVal > 20) {
+            formFeedback.classList.add("is-error");
+            formFeedback.textContent = "Units required must be between 1 and 20.";
+            unitsRequiredInput.focus();
+            return;
+        }
         if (!consentCheckbox.checked) {
             formFeedback.classList.add("is-error");
             formFeedback.textContent = "Please confirm the request is genuine before submitting.";

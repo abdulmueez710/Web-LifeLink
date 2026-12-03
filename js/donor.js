@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const browseFilesBtn = document.getElementById("browseFilesBtn");
     const uploadTitle = document.getElementById("uploadTitle");
 
+    const weightInput = document.getElementById("weight");
     const donorForm = document.getElementById("donorForm");
     const consentCheckbox = document.getElementById("consentCheckbox");
     const saveDraftBtn = document.getElementById("saveDraftBtn");
@@ -142,6 +143,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Submit form
     donorForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        const weightVal = Number(weightInput.value);
+        if (weightInput.value.trim() === "" || Number.isNaN(weightVal) || weightVal < 50 || weightVal > 250) {
+            formFeedback.classList.add("is-error");
+            formFeedback.textContent = "Weight must be between 50 and 250 kg.";
+            weightInput.focus();
+            return;
+        }
         if (!consentCheckbox.checked) {
             formFeedback.classList.add("is-error");
             formFeedback.textContent = "Please confirm the accuracy and hospital verification consent checkbox.";

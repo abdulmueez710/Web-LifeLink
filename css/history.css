@@ -465,6 +465,10 @@ body {
     background: var(--red-500);
 }
 
+.progress-fill--current {
+    width: 15.5%;
+}
+
 .progress-labels {
     display: flex;
     justify-content: space-between;

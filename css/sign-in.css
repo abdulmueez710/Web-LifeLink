@@ -244,6 +244,16 @@ body {
     box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.25);
 }
 
+.auth-error {
+    font-size: 12px;
+    font-weight: 500;
+    color: #FFE1E2;
+}
+
+.auth-error:empty {
+    display: none;
+}
+
 /* Forgot Password */
 .forgot-row {
     display: flex;
