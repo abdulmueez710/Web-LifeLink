@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLink — About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/about.css" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                        <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-life">Life</span><span class="brand-link">Link</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="Home.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link active">About</a>
+                <a href="Home.html#history" class="nav-link">History</a>
+                <a href="Home.html#subscribe" class="nav-link">Subscribe</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="role-toggle" id="roleToggleDesktop" data-role="donor" role="radiogroup" aria-label="Select role">
+                    <span class="role-slider" aria-hidden="true"></span>
+                    <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <span>Donor</span>
+                    </button>
+                    <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        <span>Recipient</span>
+                    </button>
+                </div>
+
+                <a href="Sign In.html" class="btn-ghost-nav">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary btn-sm">Sign up</a>
+            </div>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Role Toggle Bar -->
+        <div class="mobile-role-bar">
+            <div class="role-toggle" id="roleToggleMobile" data-role="donor" role="radiogroup" aria-label="Select role">
+                <span class="role-slider" aria-hidden="true"></span>
+                <button type="button" class="role-btn active" data-role="donor" aria-checked="true" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                    <span>Donor</span>
+                </button>
+                <button type="button" class="role-btn" data-role="recipient" aria-checked="false" role="radio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span>Recipient</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav class="mobile-nav-links" aria-label="Mobile navigation">
+                <a href="Home.html" class="mobile-nav-link">Home</a>
+                <a href="About.html" class="mobile-nav-link active">About</a>
+                <a href="Home.html#history" class="mobile-nav-link">History</a>
+                <a href="Home.html#subscribe" class="mobile-nav-link">Subscribe</a>
+            </nav>
+            <div class="mobile-drawer-actions">
+                <a href="Sign In.html" class="btn-outline">Sign in</a>
+                <a href="Sign Up.html" class="btn-primary">Sign up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section class="about-hero">
+            <div class="container">
+                <span class="hero-overline">ABOUT LIFELINK</span>
+                <h1 class="hero-title">Every drop connects a life</h1>
+                <p class="hero-subtitle">
+                    LifeLink is Pakistan's verified blood donation network, linking donors and patients in minutes instead of hours.
+                </p>
+            </div>
+        </section>
+
+        <!-- Our Mission & Impact Cards -->
+        <section class="mission-section">
+            <div class="container">
+                <div class="mission-grid">
+                    <div>
+                        <span class="overline">OUR MISSION</span>
+                        <h2 class="section-title">No patient should wait for blood</h2>
+                    </div>
+                    <div class="mission-copy">
+                        <p>
+                            Every day, families across Pakistan search WhatsApp groups and hospital corridors for a compatible donor. LifeLink replaces that scramble with a trusted, searchable network.
+                        </p>
+                        <p>
+                            Each donor is verified by a registered doctor or hospital, each request is checked, and alerts reach only people who can actually help, so the right blood arrives at the right bedside.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <article class="metric-card">
+                        <span class="metric-value">12,400+</span>
+                        <span class="metric-label">Verified donors</span>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-value">8,900+</span>
+                        <span class="metric-label">Requests fulfilled</span>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-value">42</span>
+                        <span class="metric-label">Partner hospitals</span>
+                    </article>
+                    <article class="metric-card">
+                        <span class="metric-value">18 min</span>
+                        <span class="metric-label">Average match time</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values -->
+        <section class="values-section">
+            <div class="container">
+                <div class="section-head-left">
+                    <span class="overline">OUR VALUES</span>
+                    <h2 class="section-title">What we stand for</h2>
+                </div>
+
+                <div class="values-grid">
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </span>
+                        <h3 class="value-title">Safety first</h3>
+                        <p class="value-desc">
+                            Every donor is verified by a registered doctor or hospital before they can be matched.
+                        </p>
+                    </article>
+
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                        </span>
+                        <h3 class="value-title">Speed matters</h3>
+                        <p class="value-desc">
+                            Smart alerts reach compatible donors nearby, so urgent requests are answered in minutes.
+                        </p>
+                    </article>
+
+                    <article class="value-card">
+                        <span class="value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </span>
+                        <h3 class="value-title">Free and dignified</h3>
+                        <p class="value-desc">
+                            Donating and requesting is always free. We never sell blood, and we never sell your data.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Team & Ready CTA -->
+        <section class="team-section">
+            <div class="container">
+                <div class="section-head-left">
+                    <span class="overline">THE TEAM</span>
+                    <h2 class="section-title">Meet the people behind LifeLink</h2>
+                </div>
+
+                <div class="team-grid">
+                    <article class="team-card">
+                        <span class="team-avatar">AM</span>
+                        <div class="team-info">
+                            <h3 class="team-name">Abdul Mueez</h3>
+                            <p class="team-role">Founder &amp; CEO</p>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <span class="team-avatar">OU</span>
+                        <div class="team-info">
+                            <h3 class="team-name">Omer Usman</h3>
+                            <p class="team-role">Medical Director</p>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <span class="team-avatar">MA</span>
+                        <div class="team-info">
+                            <h3 class="team-name">Maryam Aslam</h3>
+                            <p class="team-role">Head of Partnerships</p>
+                        </div>
+                    </article>
+
+                    <article class="team-card">
+                        <span class="team-avatar">ZM</span>
+                        <div class="team-info">
+                            <h3 class="team-name">Zain Malik</h3>
+                            <p class="team-role">Lead Engineer</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- CTA Banner -->
+                <div class="cta-banner">
+                    <h2 class="cta-title">Ready to save a life?</h2>
+                    <p class="cta-subtitle">
+                        Join thousands of donors across Pakistan, or request blood for someone who needs it today.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="Donor.html" class="btn-light">Become a donor</a>
+                        <a href="Recipient.html" class="btn-glass">Request blood</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="Home.html" class="brand-logo" aria-label="LifeLink Home">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                                <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-life brand-life--footer">Life</span><span class="brand-link">Link</span>
+                        </span>
+                    </a>
+                    <p class="footer-desc">
+                        Connecting blood donors and recipients across Pakistan, safely and in minutes. Every drop counts.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">PLATFORM</h3>
+                    <ul class="footer-list">
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="Donor.html">Become a donor</a></li>
+                        <li><a href="Recipient.html">Request blood</a></li>
+                        <li><a href="Home.html#history">History</a></li>
+                        <li><a href="Home.html#subscribe">Subscribe</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">COMPANY</h3>
+                    <ul class="footer-list">
+                        <li><a href="About.html">About us</a></li>
+                        <li><a href="Home.html#compatibility">Partner hospitals</a></li>
+                        <li><a href="#privacy">Privacy policy</a></li>
+                        <li><a href="#terms">Terms of service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">EMERGENCY HELPLINE</h3>
+                    <ul class="footer-list footer-list--plain">
+                        <li><a href="tel:+923000000000">+92 300 000 0000</a></li>
+                        <li><a href="mailto:help@lifelink.org">help@lifelink.org</a></li>
+                        <li><span>Available 24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LifeLink. All rights reserved. LifeLink is not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/about.js"></script>
+</body>
+</html>
