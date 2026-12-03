@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLink — Every Drop Connects a Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <main class="splash-stage" id="splashStage" aria-label="LifeLink intro animation">
+        <!-- Revealed backdrop underneath the split -->
+        <div class="reveal-backdrop" aria-hidden="true">
+            <div class="reveal-glow"></div>
+        </div>
+
+        <!-- Center vertical seam glow right before opening -->
+        <div class="center-seam" aria-hidden="true"></div>
+
+        <!-- Left Split Half -->
+        <div class="split-half split-half--left" aria-hidden="true">
+            <div class="logo-mirror logo-mirror--left">
+                <div class="brand-showcase">
+                    <div class="brand-lockup">
+                        <span class="brand-icon">
+                            <span class="pulse-ring"></span>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                                <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-life">Life</span><span class="brand-link">Link</span>
+                        </span>
+                    </div>
+                    <p class="brand-tagline">Every drop connects a life</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Split Half -->
+        <div class="split-half split-half--right">
+            <div class="logo-mirror logo-mirror--right">
+                <div class="brand-showcase">
+                    <div class="brand-lockup">
+                        <span class="brand-icon">
+                            <span class="pulse-ring"></span>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.7C5.5 18.45 8.41 21.5 12 21.5C15.59 21.5 18.5 18.45 18.5 14.7C18.5 10.1 12 2.5 12 2.5Z" fill="#FFFFFF"/>
+                                <path d="M9.6 15.2C9.6 16.85 10.7 18.1 12.1 18.4" stroke="#E0303F" stroke-width="1.35" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-life">Life</span><span class="brand-link">Link</span>
+                        </span>
+                    </div>
+                    <p class="brand-tagline">Every drop connects a life</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const stage = document.getElementById("splashStage");
+            let navigated = false;
+
+            const goHome = () => {
+                if (navigated) return;
+                navigated = true;
+                window.location.href = "pages/Home.html";
+            };
+
+            // Trigger middle split animation, then move to Home page
+            setTimeout(() => {
+                stage.classList.add("is-splitting");
+            }, 1500);
+
+            setTimeout(goHome, 2250);
+
+            // Allow instant skip on click/tap
+            stage.addEventListener("click", () => {
+                stage.classList.add("is-splitting");
+                setTimeout(goHome, 450);
+            });
+        })();
+    </script>
+</body>
+</html>
