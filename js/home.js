@@ -45,7 +45,11 @@ document.addEventListener("DOMContentLoaded", () => {
     roleToggles.forEach((toggle) => {
         toggle.querySelectorAll(".role-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
-                setRole(btn.dataset.role);
+                const role = btn.dataset.role;
+                setRole(role);
+                setTimeout(() => {
+                    window.location.href = role === "recipient" ? "Recipient.html" : "Donor.html";
+                }, 240);
             });
         });
     });
