@@ -3,7 +3,7 @@
 A web-based platform connecting patients and verified hospitals with nearby eligible blood donors through real-time blood group matching, availability tracking, and privacy-gated contact sharing.
 
 * **Live Site:** [https://abdulmueez710.github.io/Web-LifeLink/](https://abdulmueez710.github.io/Web-LifeLink/)
-* **Document Reference:** `25F-3101` — SRS Version 1.4 (Final Validated Release)
+* **Document Reference:** `25F-3101`, `25F-3100` — SRS Version 1.4 (Final Validated Release)
 * **Domain:** Healthcare & Emergency Blood Donation Management
 
 ---
